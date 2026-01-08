@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>one.ai</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 🔐 FORCE LOGIN -->
+  <script>
+    if (!localStorage.getItem("token")) {
+      window.location.href = "/login.html";
+    }
+  </script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">🤖</span>
+      <span class="logo-text">one.ai</span>
+    </div>
+
+    <nav>
+      <button class="nav active" onclick="setPrompt('Give instant career guidance')">
+        ⚡ Instant Guidance
+      </button>
+      <button class="nav" onclick="setPrompt('Guide me on career and exams')">
+        🎯 Career & Exams
+      </button>
+      <button class="nav new" onclick="newSession()">
+        ＋ New Session
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <h2 class="title">Knowledge Hub</h2>
+
+      <!-- 🔽 MULTILINGUAL + ACTIONS -->
+      <div class="top-actions">
+        <select id="languageSelect" title="Select language">
+          <option value="en-US">English</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="te-IN">Telugu</option>
+          <option value="ta-IN">Tamil</option>
+          <option value="kn-IN">Kannada</option>
+          <option value="ml-IN">Malayalam</option>
+        </select>
+
+        <button id="themeToggle" title="Toggle theme">🌙</button>
+        <!-- ✅ REAL LOGOUT -->
+        <button class="signin" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- CARDS -->
+    <section class="cards">
+      <div class="card" onclick="setPrompt('AI career guidance for students')">
+        🤖 AI Career Guidance
+      </div>
+      <div class="card" onclick="setPrompt('JEE preparation roadmap')">
+        🚀 JEE (Engineering)
+      </div>
+      <div class="card" onclick="setPrompt('CTET exam guidance')">
+        🍎 CTET (Teaching)
+      </div>
+      <div class="card" onclick="setPrompt('NEET preparation guidance')">
+        🩺 NEET (Medical)
+      </div>
+      <div class="card" onclick="setPrompt('UPSC civil services guidance')">
+        📜 UPSC / Civil
+      </div>
+      <div class="card" onclick="setPrompt('How to study science effectively')">
+        🧠 Study Science
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <div id="chat" class="chat">
+      <p class="bot">👋 Welcome to one.ai — ask me anything.</p>
+    </div>
+
+    <!-- INPUT (VOICE + MULTI-LANGUAGE) -->
+    <div class="input-bar">
+      <input
+        id="input"
+        placeholder="Ask one.ai anything..."
+        autocomplete="off"
+      />
+      <button class="mic-btn" onclick="startVoice()">🎤</button>
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<!-- THEME + UI ONLY -->
+<script>
+  const themeToggle = document.getElementById("themeToggle");
+  const savedTheme = localStorage.getItem("theme");
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+    themeToggle.textContent = "☀️";
+  }
+
+  themeToggle.onclick = () => {
+    document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+  };
+
+  function newSession() {
+    document.getElementById("chat").innerHTML =
+      '<p class="bot">🆕 New session started. Ask me anything.</p>';
+  }
+</script>
+
+</body>
+</html>
+
